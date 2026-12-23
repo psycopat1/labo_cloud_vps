@@ -1,0 +1,13 @@
+# Le port n'est publié que sur l'adresse du VPN : invisible depuis internet.
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "10.0.0.1:3001:3001"
+    volumes:
+      - kuma_data:/app/data
+
+volumes:
+  kuma_data:

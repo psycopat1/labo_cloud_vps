@@ -1,0 +1,9 @@
+# Un bloc par site. Caddy obtient et renouvelle les certificats HTTPS.
+
+glpi.exemple.com {
+    reverse_proxy glpi:80
+}
+
+ntfy.exemple.com {
+    reverse_proxy ntfy:80
+}
