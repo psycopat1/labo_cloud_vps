@@ -11,41 +11,7 @@ Un serveur Linux public, sécurisé, supervisé et sauvegardé, qui héberge un 
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    visiteur["Visiteur"]
-    admin["Administrateur<br/>PC et téléphone"]
-
-    subgraph vps["VPS Ubuntu 24.04 : UFW et fail2ban"]
-        caddy["Caddy<br/>HTTPS automatique"]
-        ssh["SSH<br/>clé obligatoire"]
-        wg["WireGuard<br/>VPN"]
-        subgraph public["Publié en HTTPS"]
-            glpi["GLPI<br/>tickets et inventaire"]
-            ntfy["ntfy<br/>notifications"]
-        end
-        subgraph prive["Accès privé seulement"]
-            kuma["Uptime Kuma<br/>supervision"]
-            n8n["n8n<br/>automatisation"]
-            agent["OpenClaw<br/>agent IA"]
-        end
-        db[("MySQL<br/>réseau interne")]
-        restic["restic<br/>sauvegarde chiffrée"]
-    end
-
-    visiteur -->|"443"| caddy
-    caddy --> glpi
-    caddy --> ntfy
-    glpi --> db
-    admin --> wg
-    admin --> ssh
-    wg --> kuma
-    wg --> n8n
-    ssh -->|"tunnel"| agent
-    kuma -->|"alerte"| ntfy
-    ntfy -->|"notification"| admin
-    restic -->|"copie hors serveur"| admin
-```
+![Schéma du labo : un visiteur passe par Caddy en HTTPS, l'administrateur passe par le VPN ou par SSH](schema.png)
 
 ## Ce que j'ai mis en place
 
